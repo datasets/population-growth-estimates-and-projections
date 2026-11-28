@@ -4,32 +4,21 @@ Total Population - Both Sexes. De facto population in a country, area or region 
 
 ## Data
 
-Data comes from [United Nations' Population Division datasets](https://esa.un.org/unpd/wpp/Download/Standard/Population/). Total population (both sexes combined) by region, subregion and country, annually for 1950-2100 (thousands). Data is cleaned, normalized, "un-pivoted", and represented in nice machine readable way in CSV format. Dataset represented here has several resources:
-* Estimates from 1950 - 2015. Original
-* Medium fertility variant, 2015 - 2100
-* High fertility variant, 2015 - 2100
-* Low fertility variant, 2015 - 2100
-* Constant fertility variant, 2015 - 2100
-* Instant replacement fertility variant, 2015 - 2100
-* Momentum fertility variant, 2015 - 2100
-* Zero Migration variant, 2015 - 2100
-* Constant Mortality variant, 2015 - 2100
+Data comes from the [United Nations Population Division, World Population Prospects 2024](https://population.un.org/wpp/) (`WPP2024_TotalPopulationBySex.csv.gz`). Total population (both sexes combined) by region, subregion and country, annually for 1950-2100 (thousands), in machine-readable CSV. The dataset has several resources:
+* Estimates, 1950 - 2023
+* Medium, High and Low fertility variants, 2024 - 2100
+* Constant fertility, Instant replacement, Momentum, Zero migration, Constant mortality and No change variants, 2024 - 2100
+
+The refresh job runs monthly and picks up a new WPP revision (published every two years) once `WPP_REVISION` in the script is bumped.
 
 ## Preparation
 
-You will need Python 3.6 or greater and dataflows library to run the script
-
-To update the data run the process script locally:
+You will need Python 3.8 or greater (standard library only). To update the data run:
 
 ```
-# Install dataflows
-pip install dataflows
-
-# Run the script
-python population_estimates.py
-Several steps will be done to get the final data.
+python population_estimates_flow.py
 ```
 
 ## Licence
 
-United Nations, Department of Economic and Social Affairs, Population Division (2017). World Population Prospects: The 2017 Revision, DVD Edition.
+United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition.

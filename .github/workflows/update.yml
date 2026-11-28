@@ -16,8 +16,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: pip install dataflows
       - name: Run updater
         run: python population_estimates_flow.py
       - name: Commit and push changes
