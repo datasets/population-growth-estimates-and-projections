@@ -18,6 +18,7 @@ jobs:
           python-version: "3.11"
       - name: Run updater
         run: python population_estimates_flow.py
+      - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit and push changes
         run: |
           git config --global user.name "GitHub Action"
