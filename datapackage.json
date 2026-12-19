@@ -491,7 +491,7 @@
   "views": [
     {
       "name": "world-medium",
-      "title": "The UN expects world population to peak at 10.3 billion in 2084, then fall",
+      "title": "The UN's medium projection has world population levelling off at 10.3 billion around 2084",
       "description": "World population, billions, UN medium projection 2024-2100 (World Population Prospects 2024). Estimates for 1950-2023 are in the first data file; the other eight files are alternative variants.",
       "resources": [
         "population-medium-fertility"
