@@ -1,5 +1,9 @@
 {
-  "upkeep": {"mode": "living", "refresh": "annual", "workflow": ".github/workflows/update.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
   "bytes": 8456402,
   "count_of_rows": 246207,
   "descriptor": "Total Population - Both Sexes. De facto population in a country, area or region",
@@ -468,6 +472,149 @@
       }
     }
   ],
-  "title": "Population Growth",
-  "collection": "demographics"
+  "title": "World Population Estimates and Projections by Country, 1950-2100 (UN)",
+  "collection": "demographics",
+  "description": "World population reached 8.1 billion in 2023, more than three times the 2.5 billion of 1950; the UN's medium projection has it peaking at 10.3 billion in 2084 and easing to 10.2 billion by 2100, with the low and high variants ending at 7.0 and 14.4 billion. Population estimates for 1950-2023 and nine projection variants to 2100 for every country, region and the world, from the UN World Population Prospects 2024, in thousands.",
+  "licenses": [
+    {
+      "name": "CC-BY-3.0-IGO",
+      "path": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "title": "Creative Commons Attribution 3.0 IGO (UN World Population Prospects terms of use)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "United Nations, Department of Economic and Social Affairs, Population Division: World Population Prospects 2024",
+      "path": "https://population.un.org/wpp/"
+    }
+  ],
+  "views": [
+    {
+      "name": "world-medium",
+      "title": "The UN expects world population to peak at 10.3 billion in 2084, then fall",
+      "description": "World population, billions, UN medium projection 2024-2100 (World Population Prospects 2024). Estimates for 1950-2023 are in the first data file; the other eight files are alternative variants.",
+      "resources": [
+        "population-medium-fertility"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.Region == 'WORLD'"
+          },
+          {
+            "calculate": "toNumber(datum.Year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.Population) / 1e6",
+            "as": "bn"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "stroke": "#111827",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 8
+                },
+                "scale": {
+                  "domain": [
+                    2024,
+                    2100
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "bn",
+                "type": "quantitative",
+                "axis": {
+                  "title": "World population (billions)"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    11
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year"
+                },
+                {
+                  "field": "bn",
+                  "type": "quantitative",
+                  "format": ".2f",
+                  "title": "Billion"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2084"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "color": "#111827",
+              "size": 40
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "bn",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2084"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": 12,
+              "fontSize": 11,
+              "color": "#4b5563",
+              "text": "2084 peak: 10.29 billion"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "bn",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

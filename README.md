@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/population-growth-estimates-and-projections"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Total Population - Both Sexes. De facto population in a country, area or region as of 1 July of the year indicated. Figures are presented in thousands.
+World population reached 8.1 billion in 2023, more than three times the 2.5 billion of 1950; the UN's medium projection has it peaking at 10.3 billion in 2084 and easing to 10.2 billion by 2100, with the low and high variants ending at 7.0 and 14.4 billion. Population estimates for 1950-2023 and nine projection variants to 2100 for every country, region and the world, from the UN World Population Prospects 2024, in thousands.
 
 ## Data
 
